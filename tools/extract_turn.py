@@ -59,7 +59,7 @@ def main(src, board, dst):
     if sb: lines["xbc"] = ch(ch(x, sb), "CALL")
     sb2 = small(d)
     if sb2: lines["bc"] = ch(ch(d, sb2), "CALL")
-    out = {"t": {}, "l": {}}
+    out = {"t": {}, "l": {}, "f": nodes3(d)}
     for ln, cn in lines.items():
         if not cn or cn.get("node_type") != "chance_node": continue
         dc = {c: v for c, v in cn.get("dealcards", {}).items() if c not in board and isinstance(v, dict) and "strategy" in v}
