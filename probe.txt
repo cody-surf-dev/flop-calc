@@ -1,0 +1,27 @@
+set_pot 20
+set_effective_stack 50
+set_board Kd,7c,2h
+set_range_oop AKs:0.669,AQs:0.587,AJs:0.532,ATs:0.361,A9s:0.202,A8s:0.093,A7s:0.171,A6s:0.949,A5s:0.848,A4s:0.831,A3s:0.509,A2s:0.006,KQs:0.69,KJs:0.585,KTs:0.814,K9s:0.585,K8s:0.259,K7s:0.313,K6s:0.894,K5s:0.618,K4s:0.574,K3s:0.303,K2s:0.011,KQo:0.011,QQ:0.52,QJs:0.924,QTs:0.763,Q9s:0.699,Q8s:0.628,Q7s:0.437,Q6s:0.971,Q5s:0.892,Q4s:0.936,Q3s:0.815,Q2s:0.148,AJo:0.012,KJo:0.247,QJo:0.704,JJ:0.505,JTs:0.971,J9s:0.827,J8s:0.781,J7s:0.879,J6s:0.993,J5s:0.973,J4s:0.919,J3s:0.785,J2s:0.278,KTo:0.014,QTo:0.361,JTo:0.915,TT:0.007,T9s:0.715,T8s:0.887,T7s:0.993,T6s:0.99,T5s:0.954,T4s:0.806,T3s:0.612,T2s:0.303,Q9o:0.03,J9o:0.811,T9o:0.856,99:0.343,98s,97s,96s:0.994,95s:0.953,94s:0.922,93s:0.808,92s:0.609,Q8o:0.005,J8o:0.669,T8o:0.814,98o:0.789,88:0.597,87s,86s,85s:0.984,84s:0.675,83s,82s:0.988,Q7o:0.009,J7o:0.438,T7o:0.706,97o:0.817,87o:0.871,77:0.734,76s,75s:0.989,74s:0.981,73s,72s,A6o:0.039,K6o:0.051,Q6o:0.294,J6o:0.91,T6o:0.802,96o:0.773,86o:0.77,76o:0.787,66:0.922,65s:0.944,64s,63s,62s,A5o:0.011,K5o:0.006,Q5o:0.026,J5o:0.327,T5o:0.445,95o:0.531,85o:0.613,75o:0.694,65o:0.891,55:0.829,54s:0.972,53s:0.994,52s:0.985,Q4o:0.009,J4o:0.051,T4o:0.298,94o:0.993,84o:0.924,74o:0.846,64o:0.975,54o:0.815,44:0.767,43s:0.985,42s:0.995,Q3o:0.005,J3o:0.047,T3o:0.4,93o:0.937,83o,73o,63o,53o:0.953,43o:0.913,33:0.804,32s:0.991,J2o:0.025,T2o:0.125,92o:0.655,82o,72o,62o,52o,42o,32o:0.956,22:0.94
+set_range_ip AA,KK:0.998,K3s:0.032,QQ,Q6s:0.021,Q5s:0.751,Q4s:0.211,Q3s:0.022,JJ,JTs:0.071,J9s:0.029,J8s:0.061,J7s:0.717,TT:0.997,T9s:0.128,T8s:0.448,T7s:0.309,T3s:0.659,T2s:0.992,99:0.855,98s:0.014,94s:0.991,93s:0.983,92s:0.954,88:0.528,84s:0.986,83s:0.463,82s:0.373,T7o:0.062,97o:0.32,87o:0.08,77:0.358,74s:0.218,73s:0.663,J6o:0.018,T6o:0.979,96o:0.581,86o:0.678,76o:0.174,66:0.322,63s:0.372,J5o:0.974,T5o:0.158,95o:0.009,85o:0.136,75o:0.33,65o:0.081,55:0.063,53s:0.017,52s:0.449,J4o:0.757,54o:0.038,43s:0.919,42s:0.011,J3o:0.221,Q2o:0.279,J2o:0.008
+set_bet_sizes oop,flop,bet,33,75
+set_bet_sizes oop,flop,allin
+set_bet_sizes oop,turn,bet,75
+set_bet_sizes oop,turn,allin
+set_bet_sizes oop,river,bet,75
+set_bet_sizes oop,river,allin
+set_bet_sizes ip,flop,bet,33,75
+set_bet_sizes ip,flop,allin
+set_bet_sizes ip,turn,bet,75
+set_bet_sizes ip,turn,allin
+set_bet_sizes ip,river,bet,75
+set_bet_sizes ip,river,allin
+set_allin_threshold 0.67
+build_tree
+set_thread_num 4
+set_accuracy 1.5
+set_max_iteration 80
+set_print_interval 10
+set_use_isomorphism 1
+start_solve
+set_dump_rounds 2
+dump_result results/hlimp_6_Kd7c2h.json

@@ -1,0 +1,17 @@
+name: probe
+on: { workflow_dispatch: {}, push: { paths: ["probe.txt"] } }
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          git clone --depth 1 -b console https://gitee.com/icybee/TexasSolver.git src
+          cd src && cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DPYTHON_EXECUTABLE="$(which python)" > /dev/null && cmake --build build --target console_solver -j 4 2>&1 | tail -2
+          mkdir -p results && cp build/console_solver . && /usr/bin/time -v ./console_solver -i ../probe.txt -r ./resources 2>&1 | tail -25
+          ls -la results; gzip -9 results/*.json; cd ..
+          git config user.name cody-surf-dev; git config user.email cody-surf-dev@users.noreply.github.com
+          git checkout -q --orphan probe && git rm -rfq . && mkdir -p out && cp src/results/*.gz out/ && git add -f out && git commit -qm probe && git push -qf origin probe
