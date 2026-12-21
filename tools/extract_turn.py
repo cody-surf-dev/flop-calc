@@ -39,7 +39,7 @@ def pick(cards, board):
         if c and c not in lab and len(lab) < 8: lab[c] = l
     def first(f):
         for c in sorted(cards, key=lambda c: R.index(c[0])):
-            if f(c): return c
+            if c not in lab and f(c): return c
     fl = [s for s, n in suitcnt.items() if n >= 2]
     add(first(lambda c: R.index(c[0]) < hi and c[0] in "AK" and c[1] not in fl), "оверкарта")
     add(first(lambda c: c[0] == R[hi] and c[1] not in fl), "пара верхней")
@@ -49,7 +49,8 @@ def pick(cards, board):
     add(first(lambda c: R.index(c[0]) > lo and c[0] not in br and c[1] not in fl), "бланк ниже")
     add(first(lambda c: hi < R.index(c[0]) < lo and c[0] not in br and c[1] not in fl), "карта внутри")
     add(first(lambda c: R.index(c[0]) < hi and c[0] not in br and c[0] not in "AK" and c[1] not in fl), "оверкарта (средняя)")
-    for c in cards: add(c, "другая")
+    rest = sorted((c for c in cards if c not in lab), key=lambda c: R.index(c[0]))
+    for c in rest[::max(1, len(rest) // 3)]: add(c, "другая")
     return lab
 def main(src, board, dst):
     d = json.load(open(src)); board = board.split(",")
@@ -61,7 +62,7 @@ def main(src, board, dst):
     out = {"t": {}, "l": {}}
     for ln, cn in lines.items():
         if not cn or cn.get("node_type") != "chance_node": continue
-        dc = cn.get("dealcards", {})
+        dc = {c: v for c, v in cn.get("dealcards", {}).items() if c not in board and isinstance(v, dict) and "strategy" in v}
         lab = pick(list(dc), board)
         out["l"].update(lab)
         out["t"][ln] = {c: nodes3(dc[c]) for c in lab}
