@@ -29,7 +29,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: inputs }
@@ -43,7 +43,7 @@ jobs:
           tar xzf solver-linux.tgz
           git config user.name "cody-surf-dev"; git config user.email "cody-surf-dev@users.noreply.github.com"
           cp inputs/part_$N.txt shard.txt
-          git sparse-checkout disable; git checkout -q --orphan res-$N && git rm -rfq . && git clean -fdq -e shard.txt -e solver-linux.tgz -e pkg; rm -rf gto
+          git sparse-checkout disable; git checkout -q --orphan res2-$N && git rm -rfq . && git clean -fdq -e shard.txt -e solver-linux.tgz -e pkg; rm -rf gto
           mkdir -p results jobs pkg/results
                     awk 'BEGIN{n=0} /^set_pot/{n++} {print > ("jobs/j" sprintf("%03d",n) ".txt")}' shard.txt
           ls jobs | wc -l
@@ -54,5 +54,5 @@ jobs:
             rc=$?
             echo "$(date +%H:%M:%S) $out rc=$rc $(( $(date +%s)-t0 ))s"
             if [ -f pkg/$out ]; then mv pkg/$out $out; fi
-            if [ -f "$out" ]; then gzip -9 "$out"; git add -f results; git commit -qm "$out"; git push -qf origin res-$N; else tail -5 log.txt; fi
+            if [ -f "$out" ]; then gzip -9 "$out"; git add -f results; git commit -qm "$out"; git push -qf origin res2-$N; else tail -5 log.txt; fi
           done
