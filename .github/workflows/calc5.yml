@@ -1,0 +1,65 @@
+name: calc5
+on:
+  workflow_dispatch:
+  push:
+    paths: ["inputs5/**"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/checkout@v4
+        with: { path: fc, sparse-checkout: tools }
+      - name: Build TexasSolver console (Linux)
+        run: |
+          git clone --depth 1 -b console https://gitee.com/icybee/TexasSolver.git src
+          python3 fc/tools/patch_ev.py src
+          cd src
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DPYTHON_EXECUTABLE="$(which python)" > /dev/null
+          cmake --build build --target console_solver -j 4 2>&1 | tail -5
+          mkdir -p ../pkg && cp build/console_solver ../pkg/ && cp -r resources ../pkg/
+          cd .. && tar czf solver-linux.tgz pkg && ls -la solver-linux.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: solver-linux, path: solver-linux.tgz }
+  solve:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            inputs5
+            tools
+      - run: git config --global init.defaultBranch main
+      - uses: actions/download-artifact@v4
+        with: { name: solver-linux }
+      - name: Solve shard
+        run: |
+          set +e
+          N=$(printf "%02d" ${{ matrix.shard }})
+          tar xzf solver-linux.tgz
+          git config user.name "cody-surf-dev"; git config user.email "cody-surf-dev@users.noreply.github.com"
+          cp inputs5/part_$N.txt shard.txt; cp tools/extract_ev.py ex.py
+          git sparse-checkout disable; git checkout -q --orphan res5-$N && git rm -rfq . && git clean -fdq -e shard.txt -e ex.py -e solver-linux.tgz -e pkg; rm -rf gto
+          mkdir -p results jobs pkg/results
+                    awk 'BEGIN{n=0} /^set_pot/{n++} {print > ("jobs/j" sprintf("%03d",n) ".txt")}' shard.txt
+          ls jobs | wc -l
+          for j in jobs/*.txt; do
+            out=$(grep -o 'results/[^ ]*json' $j)
+            t0=$(date +%s)
+            (cd pkg && timeout 3600 ./console_solver -i ../$j -r ./resources > ../log.txt 2>&1)
+            rc=$?
+            echo "$(date +%H:%M:%S) $out rc=$rc $(( $(date +%s)-t0 ))s"
+            if [ -f pkg/$out ]; then mv pkg/$out $out; fi
+            if [ -f "$out" ]; then python3 ex.py "$out" "$(grep -o 'set_board [^ ]*' $j | cut -d' ' -f2)" "$out.t" && mv "$out.t" "$out" || rm -f "$out"; fi
+            if [ -f "$out" ]; then gzip -9 "$out"; git add -f results; git commit -qm "$out"; git push -qf origin res5-$N; else tail -5 log.txt; fi
+          done
