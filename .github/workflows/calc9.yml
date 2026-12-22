@@ -1,0 +1,65 @@
+name: calc9
+on:
+  workflow_dispatch:
+  push:
+    paths: ["inputs9/**"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/checkout@v4
+        with: { path: fc, sparse-checkout: tools }
+      - name: Build TexasSolver console (Linux)
+        run: |
+          git clone --depth 1 -b console https://github.com/bupticybee/TexasSolver.git src
+          python3 fc/tools/patch_ev.py src
+          cd src
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DPYTHON_EXECUTABLE="$(which python)" > /dev/null
+          cmake --build build --target console_solver -j 4 2>&1 | tail -5
+          mkdir -p ../pkg && cp build/console_solver ../pkg/ && cp -r resources ../pkg/
+          cd .. && tar czf solver-linux.tgz pkg && ls -la solver-linux.tgz
+      - uses: actions/upload-artifact@v4
+        with: { name: solver-linux, path: solver-linux.tgz }
+  solve:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            inputs9
+            tools
+      - run: git config --global init.defaultBranch main
+      - uses: actions/download-artifact@v4
+        with: { name: solver-linux }
+      - name: Solve shard
+        run: |
+          set +e
+          N=$(printf "%02d" ${{ matrix.shard }})
+          tar xzf solver-linux.tgz
+          git config user.name "cody-surf-dev"; git config user.email "cody-surf-dev@users.noreply.github.com"
+          cp inputs9/part_$N.txt shard.txt; cp tools/extract_ev3.py ex.py; cp tools/pilot_meta.py tools_meta.py
+          git sparse-checkout disable; git checkout -q --orphan res9-$N && git rm -rfq . && git clean -fdq -e shard.txt -e ex.py -e tools_meta.py -e solver-linux.tgz -e pkg; rm -rf gto
+          mkdir -p results jobs pkg/results
+                    awk 'BEGIN{n=0} /^set_pot/{n++} {print > ("jobs/j" sprintf("%03d",n) ".txt")}' shard.txt
+          ls jobs | wc -l
+          for j in jobs/*.txt; do
+            out=$(grep -o 'results/[^ ]*json' $j)
+            t0=$(date +%s)
+            (cd pkg && timeout 18000 ./console_solver -i ../$j -r ./resources > ../log.txt 2>&1)
+            rc=$?
+            echo "$(date +%H:%M:%S) $out rc=$rc $(( $(date +%s)-t0 ))s"
+            if [ -f pkg/$out ]; then mv pkg/$out $out; fi
+            if [ -f "$out" ]; then T=$(( $(date +%s)-t0 )); RAW=$(stat -c %s "$out"); python3 tools_meta.py "$out" "$out.meta" $T $RAW; python3 ex.py "$out" "$(grep -o 'set_board [^ ]*' $j | cut -d' ' -f2)" "$out.t" "$j" && mv "$out.t" "$out" || rm -f "$out"; mv "$out.meta" "${out%.json}.meta.json"; fi
+            tail -15 log.txt > "${out%.json}.log"; if [ -f "$out" ]; then gzip -9 "$out"; fi; if true; then git add -f results; git commit -qm "$out"; git push -qf origin res9-$N; else tail -5 log.txt; fi
+          done
