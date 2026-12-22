@@ -22,7 +22,7 @@ def agg(node):
         for t, v in enumerate(f): s[t] += v
         s[-1] += 1
         e = ev.get(combo)
-        if e and len(e) == len(acts) and all(x == x for x in e):
+        if e and len(e) == len(acts) and all(isinstance(x, (int, float)) and x == x for x in e):
             q = ea.setdefault(k, [0.0] * len(acts) + [0])
             for t, v in enumerate(e): q[t] += v
             q[-1] += 1
@@ -119,7 +119,9 @@ def cval(node, combo):
     """strategy-weighted EV of the node player's combo (solver units)"""
     st = node["strategy"]["strategy"]; ev = node.get("evs") or {}
     for c in (combo, combo[2:] + combo[:2]):
-        if c in st and c in ev: return sum(p * e for p, e in zip(st[c], ev[c]))
+        if c in st and c in ev:
+            if not all(isinstance(e, (int, float)) for e in ev[c]): return None
+            return sum(p * e for p, e in zip(st[c], ev[c]))
     return None
 def roots(d, job, board):
     """u = value of the flop for each player per class, 0.01 bb: EV(solver) + pot/2 = expected chips from here vs the stack at the flop"""

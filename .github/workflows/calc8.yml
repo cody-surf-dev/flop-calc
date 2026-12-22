@@ -60,6 +60,6 @@ jobs:
             rc=$?
             echo "$(date +%H:%M:%S) $out rc=$rc $(( $(date +%s)-t0 ))s"
             if [ -f pkg/$out ]; then mv pkg/$out $out; fi
-            if [ -f "$out" ]; then T=$(( $(date +%s)-t0 )); RAW=$(stat -c %s "$out"); python3 tools_meta.py "$out" "$out.meta" $T $RAW; python3 ex.py "$out" "$(grep -o 'set_board [^ ]*' $j | cut -d' ' -f2)" "$out.t" "$j" && mv "$out.t" "$out" || rm -f "$out"; mv "$out.meta" "${out%.json}.meta.json"; fi
+            if [ -f "$out" ]; then T=$(( $(date +%s)-t0 )); RAW=$(stat -c %s "$out"); [ $RAW -lt 400000000 ] && gzip -9c "$out" > "${out%.json}.raw.gz" && { [ $(stat -c %s "${out%.json}.raw.gz") -lt 95000000 ] || rm -f "${out%.json}.raw.gz"; }; python3 tools_meta.py "$out" "$out.meta" $T $RAW; python3 ex.py "$out" "$(grep -o 'set_board [^ ]*' $j | cut -d' ' -f2)" "$out.t" "$j" && mv "$out.t" "$out" || rm -f "$out"; mv "$out.meta" "${out%.json}.meta.json"; fi
             tail -15 log.txt > "${out%.json}.log"; if [ -f "$out" ]; then gzip -9 "$out"; fi; if true; then git add -f results; git commit -qm "$out"; git push -qf origin res8-$N; else tail -5 log.txt; fi
           done

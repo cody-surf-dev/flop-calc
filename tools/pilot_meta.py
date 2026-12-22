@@ -5,7 +5,7 @@ d = json.load(open(sys.argv[1])); secs = int(sys.argv[3]); raw = int(sys.argv[4]
 st = {0: [0, 0], 1: [0, 0], 2: [0, 0]}
 def walk(n, street):
     if not isinstance(n, dict): return
-    if n.get("node_type") == "action_node":
+    if n.get("node_type") == "action_node" and "strategy" in n:
         s = n["strategy"]["strategy"]; a = len(n["strategy"]["actions"])
         st[street][0] += 1; st[street][1] += len(s) * a
         for c in n.get("childrens", {}).values(): walk(c, street)
