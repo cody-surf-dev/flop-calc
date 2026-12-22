@@ -15,7 +15,7 @@ jobs:
         with: { path: fc, sparse-checkout: tools }
       - name: Build TexasSolver console (Linux)
         run: |
-          git clone --depth 1 -b console https://gitee.com/icybee/TexasSolver.git src
+          git clone --depth 1 -b console https://github.com/bupticybee/TexasSolver.git src
           python3 fc/tools/patch_ev.py src
           cd src
           cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DPYTHON_EXECUTABLE="$(which python)" > /dev/null
