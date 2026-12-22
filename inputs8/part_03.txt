@@ -1,0 +1,27 @@
+set_pot 20
+set_effective_stack 90
+set_board 6h,5c,3d
+set_range_oop AA:0.032,A5s:0.006,A4s:0.009,KK:0.037,KTs:0.014,K9s:0.017,K8s:0.534,K7s:0.995,K6s,K5s,K4s,K3s:0.994,K2s:0.98,QQ:0.034,QJs:0.61,QTs:0.419,Q9s:0.355,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s:0.992,Q2s:0.973,QJo:0.421,JJ:0.014,JTs:0.439,J9s,J8s,J7s,J6s,J5s:0.989,J4s,J3s:0.475,J2s:0.544,QTo:0.428,JTo:0.995,TT:0.012,T9s:0.42,T8s,T7s,T6s,T5s,T4s,T3s,T2s,Q9o:0.589,J9o:0.747,T9o:0.981,99:0.013,98s:0.781,97s:0.776,96s:0.994,95s,94s,93s,92s,Q8o:0.568,J8o:0.69,T8o:0.954,98o:0.791,88:0.013,87s:0.617,86s:0.134,85s:0.451,84s,83s,82s,K7o:0.086,Q7o:0.702,J7o:0.736,T7o:0.932,97o:0.969,87o:0.995,77:0.008,76s:0.161,75s:0.377,74s,73s,72s,K6o:0.075,Q6o:0.829,J6o:0.967,T6o:0.806,96o:0.814,86o:0.849,76o:0.672,65s:0.098,64s,63s,62s,K5o:0.791,Q5o:0.554,J5o:0.795,T5o:0.844,95o:0.831,85o:0.79,75o:0.909,65o:0.537,54s:0.129,53s,52s,K4o:0.621,Q4o:0.572,J4o:0.817,T4o:0.783,94o:0.932,84o:0.823,74o:0.815,64o:0.9,54o:0.658,43s,42s,K3o:0.26,Q3o:0.359,J3o:0.348,T3o:0.57,93o:0.635,83o:0.578,73o:0.855,63o:0.951,53o,43o,32s,K2o:0.007,Q2o:0.034,J2o:0.588,T2o:0.606,92o:0.789,82o:0.657,72o:0.374,62o:0.55,52o,42o:0.975,32o:0.906
+set_range_ip AA:0.994,AKs:0.998,AQs:0.996,AJs:0.996,ATs:0.996,A9s:0.995,A8s:0.995,A7s:0.993,A6s:0.993,A5s:0.997,A4s:0.992,A3s:0.971,A2s:0.119,AKo:0.994,KK:0.998,KQs:0.996,KJs:0.996,KTs:0.997,K9s:0.996,K8s:0.996,K7s:0.995,K6s:0.99,K5s:0.988,K2s:0.369,AQo:0.934,KQo:0.994,QQ,QJs:0.998,QTs,Q9s:0.997,Q8s:0.994,Q7s:0.993,Q6s:0.203,Q4s:0.196,Q3s:0.996,Q2s,KJo:0.88,QJo:0.07,JJ,JTs:0.998,J9s:0.995,J8s:0.938,J7s:0.337,J6s:0.975,J5s:0.549,J4s,J3s,J2s,KTo:0.288,QTo:0.691,JTo:0.522,TT:0.997,T9s:0.994,T8s:0.971,T7s:0.029,T6s:0.992,T5s:0.998,T4s:0.997,T3s:0.997,T2s:0.997,Q9o:0.197,J9o:0.994,T9o:0.527,99:0.997,98s:0.975,97s:0.571,96s:0.178,95s:0.991,94s:0.997,93s:0.996,92s:0.995,Q8o:0.995,J8o:0.998,T8o:0.998,98o:0.996,88:0.997,87s:0.195,85s:0.012,84s:0.996,83s:0.994,82s:0.993,Q7o:0.996,J7o:0.998,T7o:0.997,97o:0.997,87o:0.997,77:0.998,75s:0.006,74s:0.958,73s:0.995,72s:0.984,Q6o:0.997,J6o:0.995,T6o:0.994,96o:0.995,86o:0.996,76o:0.994,66:0.998,64s:0.057,63s:0.996,62s:0.987,K5o:0.183,Q5o:0.997,J5o:0.994,T5o:0.986,95o:0.982,85o:0.988,75o:0.993,65o:0.994,55:0.997,53s:0.956,52s:0.994,K4o:0.983,Q4o:0.998,J4o:0.988,T4o:0.968,94o:0.439,84o:0.445,74o:0.931,64o:0.973,54o:0.989,44:0.192,43s:0.996,42s:0.991,K3o:0.993,Q3o:0.997,J3o:0.977,T3o:0.757,93o:0.35,53o:0.756,43o:0.006,32s:0.984,K2o:0.997,Q2o:0.994,J2o:0.926,T2o:0.457
+set_bet_sizes oop,flop,bet,33,50,75,100
+set_bet_sizes oop,flop,allin
+set_bet_sizes oop,turn,bet,50,75
+set_bet_sizes oop,turn,allin
+set_bet_sizes oop,river,bet,75
+set_bet_sizes oop,river,allin
+set_bet_sizes ip,flop,bet,33,50,75,100
+set_bet_sizes ip,flop,allin
+set_bet_sizes ip,turn,bet,50,75
+set_bet_sizes ip,turn,allin
+set_bet_sizes ip,river,bet,75
+set_bet_sizes ip,river,allin
+set_allin_threshold 0.67
+build_tree
+set_thread_num 4
+set_accuracy 0.3
+set_max_iteration 400
+set_print_interval 10
+set_use_isomorphism 1
+start_solve
+set_dump_rounds 2
+dump_result results/hlimp_10_6h5c3d.json
